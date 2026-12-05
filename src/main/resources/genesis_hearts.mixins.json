@@ -3,9 +3,15 @@
 	"package": "com.genesishearts.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"AbstractContainerMenuMixin",
 		"CampfireBlockEntityAccessor",
 		"CampfireBlockEntityMixin",
-		"LivingEntityMixin"
+		"InventoryMenuMixin",
+		"LivingEntityMixin",
+		"PlayerMixin",
+		"ServerPlayerMixin",
+		"ShapedRecipeMixin",
+		"SlotAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

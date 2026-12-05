@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["MSM", "LPL", "MLM"],
+  "key": { "M": "minecraft:diamond_block", "S": "minecraft:string", "L": "minecraft:leather", "P": "genesis_hearts:backpack_backpack" },
+  "result": { "id": "genesis_hearts:backpack_explorer" }
+}

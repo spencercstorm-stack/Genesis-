@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["NEN", "LPL", "OGO"],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "E": "minecraft:ender_eye",
+    "L": "minecraft:leather",
+    "P": "genesis_hearts:backpack_explorer",
+    "O": "minecraft:crying_obsidian",
+    "G": "minecraft:gold_block"
+  },
+  "result": { "id": "genesis_hearts:backpack_voidpack" }
+}

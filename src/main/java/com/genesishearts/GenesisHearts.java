@@ -1,10 +1,17 @@
 package com.genesishearts;
 
+import com.genesishearts.backpack.BackpackItem;
+import com.genesishearts.backpack.BackpackNetwork;
+import com.genesishearts.backpack.BackpackTier;
+import com.genesishearts.backpack.Backpacks;
+import com.genesishearts.backpack.StorageAges;
 import com.genesishearts.campfire.CampfireContainer;
 import com.genesishearts.campfire.CampfireMenu;
 import com.genesishearts.item.CrystalItem;
 import com.genesishearts.item.VesselItem;
 import com.mojang.serialization.Codec;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -80,6 +87,20 @@ public class GenesisHearts implements ModInitializer {
 	public static final MenuType<CampfireMenu> CAMPFIRE_MENU = Registry.register(BuiltInRegistries.MENU, id("campfire"),
 		new MenuType<>(CampfireMenu::new, FeatureFlags.VANILLA_SET));
 
+	// Backpacks, one per Storage age
+	public static final Map<BackpackTier, Item> BACKPACKS = new EnumMap<>(BackpackTier.class);
+
+	static {
+		for (BackpackTier tier : BackpackTier.values()) {
+			Item.Properties properties = new Item.Properties().stacksTo(1).rarity(tier == BackpackTier.VOIDPACK ? Rarity.EPIC
+				: tier == BackpackTier.EXPLORER ? Rarity.RARE : tier == BackpackTier.POUCH ? Rarity.COMMON : Rarity.UNCOMMON);
+			if (tier == BackpackTier.VOIDPACK) {
+				properties.fireResistant();
+			}
+			BACKPACKS.put(tier, register("backpack_" + tier.name, p -> new BackpackItem(tier, p), properties));
+		}
+	}
+
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
@@ -115,12 +136,15 @@ public class GenesisHearts implements ModInitializer {
 			if (server.getTickCount() % 20 == 0) {
 				for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 					HeartManager.refresh(player);
+					StorageAges.refresh(player);
 				}
 			}
 		});
 
 		registerLoot();
 		registerCampfireMenu();
+		Backpacks.init();
+		BackpackNetwork.register();
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> dispatcher.register(
 			Commands.literal("hearts").executes(ctx -> {

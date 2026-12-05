@@ -16,6 +16,12 @@ progression-based heart system, an in-game guide, and campfire cooking changes.
   recipes, progress checkmarks and spoiler locks. There's an optional clean font (Inter) for easier reading.
 - **Campfires:** cooked food stays on the fire. Sneak + right-click a campfire to open a furnace-style menu showing
   all four slots, one item each.
+- **Backpacks:** a backpack slot in the inventory (above the offhand) and five packs, each tied to a Storage age:
+  Pouch 9 (leather), Satchel 18 (Copper Tools), Backpack 27 (Iron Tools), Explorer 36 (Diamond Tools) and
+  Voidpack 54 (netherite). You can only wear a pack once its age is unlocked, and only take it off when it's empty.
+  The worn pack's slots show as a panel beside your inventory (E) and beside any chest, barrel, shulker box, hopper,
+  dispenser or pack animal, with "unpack into container" and "unpack into inventory" buttons. Bigger packs split
+  onto both sides. Bigger packs are crafted from the previous (empty) one.
 - `/hearts` shows your heart status in chat.
 
 ## Requirements

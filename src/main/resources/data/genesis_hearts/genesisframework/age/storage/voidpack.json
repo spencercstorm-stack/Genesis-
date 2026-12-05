@@ -1,0 +1,16 @@
+{
+  "parent": "genesis_hearts:storage/explorer",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.storage.voidpack.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:backpack_voidpack"
+    }
+  }
+}

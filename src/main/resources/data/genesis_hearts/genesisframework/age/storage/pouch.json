@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.storage.pouch.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:backpack_pouch"
+    }
+  }
+}

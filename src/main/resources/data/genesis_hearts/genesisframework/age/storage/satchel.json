@@ -1,0 +1,16 @@
+{
+  "parent": "genesis_hearts:storage/pouch",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.storage.satchel.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:backpack_satchel"
+    }
+  }
+}

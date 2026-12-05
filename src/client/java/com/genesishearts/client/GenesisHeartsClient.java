@@ -9,7 +9,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
 
 public class GenesisHeartsClient implements ClientModInitializer {
-	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(GenesisHearts.id("main"));
+	static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(GenesisHearts.id("main"));
 
 	/** Opens the guide. Rebindable in Options > Controls. */
 	public static final KeyMapping GUIDE_KEY = new KeyMapping("key.genesis_hearts.guide", InputConstants.KEY_G, CATEGORY);
@@ -19,6 +19,7 @@ public class GenesisHeartsClient implements ClientModInitializer {
 		// Cracked-heart rendering is done in HudMixin; the cracked count is synced via the CRACKED attachment.
 		MenuScreens.register(GenesisHearts.CAMPFIRE_MENU, CampfireScreen::new);
 		KeyMappingHelper.registerKeyMapping(GUIDE_KEY);
+		BackpackClient.init();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (GUIDE_KEY.consumeClick()) {
 				if (client.player != null && client.gui.screen() == null) {

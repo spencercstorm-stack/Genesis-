@@ -3,8 +3,12 @@
 	"package": "com.genesishearts.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractContainerScreenMixin",
+		"AbstractRecipeBookScreenMixin",
+		"ContainerScreenAccessor",
 		"HudMixin",
-		"InventoryScreenMixin"
+		"InventoryScreenMixin",
+		"RecipeBookScreenAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
