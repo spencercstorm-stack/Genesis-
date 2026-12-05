@@ -1,0 +1,19 @@
+{
+  "parent": "genesis:tools/iron",
+  "criteria": {
+    "mastered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.tools.diamond.description"
+    },
+    "icon": {
+      "id": "minecraft:diamond_pickaxe"
+    }
+  },
+  "items": [
+    "#genesis:diamond_tools"
+  ]
+}

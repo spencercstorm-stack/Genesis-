@@ -3,13 +3,14 @@ package com.genesishearts;
 import net.minecraft.resources.Identifier;
 
 /**
- * The four Vitality tiers. Hearts 1-5 are base hearts (tier 0) and can never crack.
+ * The five Vitality tiers, 5 hearts each. Hearts 1-5 are base hearts (tier 0) and can never crack.
  */
 public enum Vitality {
-	KINDLED(1, "kindled", 10, Identifier.fromNamespaceAndPath("genesis", "age/tools/iron"), "Iron Tools"),
-	GEMMED(2, "gemmed", 15, Identifier.fromNamespaceAndPath("genesis", "age/tools/diamond"), "Diamond Tools"),
-	BLAZING(3, "blazing", 20, Identifier.fromNamespaceAndPath("genesis", "age/story/wither"), "Wither"),
-	ABYSSAL(4, "abyssal", 30, Identifier.fromNamespaceAndPath("genesis", "age/story/end"), "End");
+	BURNISHED(1, "burnished", 10, Identifier.fromNamespaceAndPath("genesis", "age/tools/copper"), "Copper Tools"),
+	KINDLED(2, "kindled", 15, Identifier.fromNamespaceAndPath("genesis", "age/tools/iron"), "Iron Tools"),
+	GEMMED(3, "gemmed", 20, Identifier.fromNamespaceAndPath("genesis", "age/tools/diamond"), "Diamond Tools"),
+	BLAZING(4, "blazing", 25, Identifier.fromNamespaceAndPath("genesis", "age/story/wither"), "Wither"),
+	ECHOING(5, "echoing", 30, Identifier.fromNamespaceAndPath("genesis", "age/story/end"), "End");
 
 	public static final int BASE_HEARTS = 5;
 
@@ -42,7 +43,7 @@ public enum Vitality {
 		return values()[tier - 1];
 	}
 
-	/** Max hearts for a number of unlocked tiers (0-4). */
+	/** Max hearts for a number of unlocked tiers (0-5). */
 	public static int maxHeartsFor(int unlockedTiers) {
 		return unlockedTiers == 0 ? BASE_HEARTS : byTier(unlockedTiers).maxHearts;
 	}
@@ -57,7 +58,7 @@ public enum Vitality {
 				return v.tier;
 			}
 		}
-		return ABYSSAL.tier;
+		return ECHOING.tier;
 	}
 
 	public String displayName() {

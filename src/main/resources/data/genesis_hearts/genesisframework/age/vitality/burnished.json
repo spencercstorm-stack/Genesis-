@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.vitality.burnished.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:vessel_burnished"
+    }
+  }
+}

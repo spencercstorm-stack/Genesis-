@@ -7,10 +7,10 @@
   },
   "display": {
     "description": {
-      "translate": "age.genesis_hearts.vitality.abyssal.description"
+      "translate": "age.genesis_hearts.vitality.echoing.description"
     },
     "icon": {
-      "id": "genesis_hearts:vessel_abyssal"
+      "id": "genesis_hearts:vessel_echoing"
     }
   }
 }

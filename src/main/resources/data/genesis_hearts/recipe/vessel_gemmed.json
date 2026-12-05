@@ -1,10 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": ["GDG", "D D", "GDG"],
+  "pattern": [
+    " G ",
+    "GDG",
+    " G "
+  ],
   "key": {
-    "D": "minecraft:diamond",
-    "G": "genesis_hearts:heart_gem"
+    "G": "genesis_hearts:heart_gem",
+    "D": "minecraft:enchanted_golden_apple"
   },
-  "result": { "id": "genesis_hearts:vessel_gemmed", "count": 1 }
+  "result": {
+    "id": "genesis_hearts:vessel_gemmed",
+    "count": 1
+  }
 }

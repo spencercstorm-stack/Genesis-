@@ -1,0 +1,26 @@
+{
+  "order": 80,
+  "title": "guide.genesis_hearts.tab.tool_ages",
+  "icon": "minecraft:iron_pickaxe",
+  "content": [
+    {
+      "type": "heading",
+      "text": "guide.genesis_hearts.tool_ages.heading"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.tool_ages.intro"
+    },
+    {
+      "type": "tool_progress"
+    },
+    {
+      "type": "heading",
+      "text": "guide.genesis_hearts.tool_ages.locks_heading"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.tool_ages.locks"
+    }
+  ]
+}

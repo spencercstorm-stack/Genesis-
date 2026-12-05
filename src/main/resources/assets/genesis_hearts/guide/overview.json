@@ -3,11 +3,29 @@
   "title": "guide.genesis_hearts.tab.overview",
   "icon": "genesis_hearts:crystal_kindled",
   "content": [
-    { "type": "heading", "text": "guide.genesis_hearts.overview.heading" },
-    { "type": "text", "text": "guide.genesis_hearts.overview.start" },
-    { "type": "text", "text": "guide.genesis_hearts.overview.ages" },
-    { "type": "text", "text": "guide.genesis_hearts.overview.steps" },
-    { "type": "text", "text": "guide.genesis_hearts.overview.death" },
-    { "type": "text", "text": "guide.genesis_hearts.overview.tabs" }
+    {
+      "type": "heading",
+      "text": "guide.genesis_hearts.overview.heading"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.overview.start"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.overview.ages"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.overview.steps"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.overview.death"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.overview.tabs"
+    }
   ]
 }

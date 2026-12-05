@@ -1,0 +1,19 @@
+{
+  "parent": "genesis:tools/wood",
+  "criteria": {
+    "mastered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.tools.stone.description"
+    },
+    "icon": {
+      "id": "minecraft:stone_pickaxe"
+    }
+  },
+  "items": [
+    "#genesis:stone_tools"
+  ]
+}

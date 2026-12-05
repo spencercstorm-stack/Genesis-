@@ -32,5 +32,10 @@
 		"fabric-api": "*",
 		"genesis": ">=1.9.1",
 		"genesisframework": ">=1.4.0"
+	},
+	"custom": {
+		"fabric:resource_load_order": {
+			"after": ["genesis", "genesisframework"]
+		}
 	}
 }

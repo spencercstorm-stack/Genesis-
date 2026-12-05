@@ -28,7 +28,7 @@ public record GuideTab(
 	Component lockedText,
 	List<Element> content
 ) {
-	public sealed interface Element permits Heading, Text, Recipe, Status {}
+	public sealed interface Element permits Heading, Text, Recipe, Status, ToolProgress {}
 
 	public record Heading(Component text) implements Element {}
 
@@ -43,6 +43,9 @@ public record GuideTab(
 
 	/** The player's live heart status. */
 	public record Status() implements Element {}
+
+	/** Live progress toward each Tools age. */
+	public record ToolProgress() implements Element {}
 
 	public static GuideTab parse(Identifier id, JsonObject json) {
 		int order = json.has("order") ? json.get("order").getAsInt() : 1000;
@@ -65,6 +68,7 @@ public record GuideTab(
 			case "heading" -> new Heading(Component.translatable(string(json, "text")));
 			case "text" -> new Text(Component.translatable(string(json, "text")));
 			case "status" -> new Status();
+			case "tool_progress" -> new ToolProgress();
 			case "recipe" -> recipe(json);
 			default -> throw new JsonParseException("Unknown content type '" + type + "'");
 		};

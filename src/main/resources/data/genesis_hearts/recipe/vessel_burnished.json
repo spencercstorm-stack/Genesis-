@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SAS",
+    " S "
+  ],
+  "key": {
+    "A": "minecraft:apple",
+    "S": "genesis_hearts:copper_spark"
+  },
+  "result": {
+    "id": "genesis_hearts:vessel_burnished",
+    "count": 1
+  }
+}

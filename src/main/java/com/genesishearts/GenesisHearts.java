@@ -44,6 +44,8 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
@@ -66,22 +68,25 @@ public class GenesisHearts implements ModInitializer {
 	private static final FoodProperties MAGIC_FOOD = new FoodProperties.Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build();
 
 	// Special drops
+	public static final Item COPPER_SPARK = register("copper_spark", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item VITAL_SHARD = register("vital_shard", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item HEART_GEM = register("heart_gem", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item BLAZING_HEART = register("blazing_heart", Item::new, new Item.Properties().rarity(Rarity.RARE).fireResistant());
-	public static final Item ABYSSAL_HEART = register("abyssal_heart", Item::new, new Item.Properties().rarity(Rarity.EPIC));
+	public static final Item WARDEN_SOUL = register("warden_soul", Item::new, new Item.Properties().rarity(Rarity.EPIC));
 
 	// Heart Vessels (unlock a Vitality age)
+	public static final Item VESSEL_BURNISHED = vessel(Vitality.BURNISHED, Rarity.UNCOMMON);
 	public static final Item VESSEL_KINDLED = vessel(Vitality.KINDLED, Rarity.UNCOMMON);
 	public static final Item VESSEL_GEMMED = vessel(Vitality.GEMMED, Rarity.RARE);
 	public static final Item VESSEL_BLAZING = vessel(Vitality.BLAZING, Rarity.RARE);
-	public static final Item VESSEL_ABYSSAL = vessel(Vitality.ABYSSAL, Rarity.EPIC);
+	public static final Item VESSEL_ECHOING = vessel(Vitality.ECHOING, Rarity.EPIC);
 
 	// Heart Crystals (repair one cracked heart of their tier)
+	public static final Item CRYSTAL_BURNISHED = crystal(Vitality.BURNISHED, Rarity.UNCOMMON);
 	public static final Item CRYSTAL_KINDLED = crystal(Vitality.KINDLED, Rarity.UNCOMMON);
 	public static final Item CRYSTAL_GEMMED = crystal(Vitality.GEMMED, Rarity.RARE);
 	public static final Item CRYSTAL_BLAZING = crystal(Vitality.BLAZING, Rarity.RARE);
-	public static final Item CRYSTAL_ABYSSAL = crystal(Vitality.ABYSSAL, Rarity.EPIC);
+	public static final Item CRYSTAL_ECHOING = crystal(Vitality.ECHOING, Rarity.EPIC);
 
 	/** Sneak + use on a campfire opens this: its four slots, one item each. */
 	public static final MenuType<CampfireMenu> CAMPFIRE_MENU = Registry.register(BuiltInRegistries.MENU, id("campfire"),
@@ -136,7 +141,9 @@ public class GenesisHearts implements ModInitializer {
 			if (server.getTickCount() % 20 == 0) {
 				for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 					HeartManager.refresh(player);
+					com.genesishearts.agelock.ToolAges.refresh(player);
 					StorageAges.refresh(player);
+					com.genesishearts.agelock.AgeLocks.refresh(player);
 				}
 			}
 		});
@@ -145,6 +152,7 @@ public class GenesisHearts implements ModInitializer {
 		registerCampfireMenu();
 		Backpacks.init();
 		BackpackNetwork.register();
+		com.genesishearts.agelock.ToolAges.init();
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> dispatcher.register(
 			Commands.literal("hearts").executes(ctx -> {
@@ -178,18 +186,21 @@ public class GenesisHearts implements ModInitializer {
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
 			String table = key.identifier().toString();
 			switch (table) {
+				case "minecraft:blocks/copper_ore", "minecraft:blocks/deepslate_copper_ore" ->
+					tableBuilder.withPool(orePool(COPPER_SPARK, 0.04F, registries));
 				case "minecraft:blocks/iron_ore", "minecraft:blocks/deepslate_iron_ore" ->
 					tableBuilder.withPool(orePool(VITAL_SHARD, 0.04F, registries));
 				case "minecraft:blocks/diamond_ore", "minecraft:blocks/deepslate_diamond_ore" ->
 					tableBuilder.withPool(orePool(HEART_GEM, 0.08F, registries));
-				case "minecraft:entities/blaze", "minecraft:entities/wither_skeleton" ->
+				case "minecraft:entities/blaze" ->
 					tableBuilder.withPool(LootPool.lootPool()
 						.add(LootItem.lootTableItem(BLAZING_HEART))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer())
 						.when(LootItemRandomChanceCondition.randomChance(0.05F)));
-				case "minecraft:entities/elder_guardian" ->
+				case "minecraft:entities/warden" ->
 					tableBuilder.withPool(LootPool.lootPool()
-						.add(LootItem.lootTableItem(ABYSSAL_HEART))
+						.add(LootItem.lootTableItem(WARDEN_SOUL)
+							.apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 8))))
 						.when(LootItemKilledByPlayerCondition.killedByPlayer()));
 				default -> {
 				}

@@ -5,13 +5,13 @@ progression-based heart system, an in-game guide, and campfire cooking changes.
 
 ## Features
 
-- **Vitality ages:** you start with 5 hearts and raise your max to 10, 15, 20 and 30 by unlocking four new
-  Genesis ages (Kindled, Gemmed, Blazing, Abyssal). Each needs the matching Genesis age, the previous Vitality
+- **Vitality ages:** you start with 5 hearts and raise your max to 10, 15, 20, 25 and 30 by unlocking five new
+  Genesis ages (Burnished, Kindled, Gemmed, Blazing, Echoing). Each needs the matching Genesis age, the previous Vitality
   age, and a Heart Vessel crafted from a rare drop.
 - **Cracked hearts:** dying cracks your highest working heart instead of taking an age away. Cracked hearts show
   grey and can't be healed into. Repair them with the matching tier's Heart Crystal. The first 5 hearts never crack.
-- **Rare drops:** Vital Shards (iron ore), Heart Gems (diamond ore), Blazing Hearts (Blazes and Wither Skeletons)
-  and Abyssal Hearts (Elder Guardians).
+- **Rare drops:** Copper Sparks (copper ore), Vital Shards (iron ore), Heart Gems (diamond ore), Blaze Souls
+  (Blazes) and Warden Souls (5-8 from every Warden).
 - **Guide:** press **G**, or click the book next to the recipe book. It's a tabbed panel with live heart status,
   recipes, progress checkmarks and spoiler locks. There's an optional clean font (Inter) for easier reading.
 - **Campfires:** cooked food stays on the fire. Sneak + right-click a campfire to open a furnace-style menu showing
@@ -22,6 +22,10 @@ progression-based heart system, an in-game guide, and campfire cooking changes.
   The worn pack's slots show as a panel beside your inventory (E) and beside any chest, barrel, shulker box, hopper,
   dispenser or pack animal, with "unpack into container" and "unpack into inventory" buttons. Bigger packs split
   onto both sides. Bigger packs are crafted from the previous (empty) one.
+- **Age-locked gear:** Genesis only stops you crafting tools and armor from an age you haven't reached; this mod
+  stops you using them too, even if you found them or were given them. A locked tool mines like a bare hand (and
+  can't harvest what needs it), a locked weapon can't attack, locked items can't be right-clicked, and locked armor
+  can't be put on (it comes off by itself if you're already wearing it). Creative mode ignores the locks.
 - `/hearts` shows your heart status in chat.
 
 ## Requirements

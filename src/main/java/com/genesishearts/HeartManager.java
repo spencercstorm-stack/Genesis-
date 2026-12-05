@@ -24,7 +24,7 @@ public final class HeartManager {
 		return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
 	}
 
-	/** Number of Vitality tiers unlocked in order (0-4). */
+	/** Number of Vitality tiers unlocked in order (0-5). */
 	public static int unlockedTiers(ServerPlayer player) {
 		int tiers = 0;
 		for (Vitality v : Vitality.values()) {
@@ -47,6 +47,7 @@ public final class HeartManager {
 
 	/** Re-applies max health from unlocked tiers and keeps the cracked count valid. */
 	public static void refresh(ServerPlayer player) {
+		grantMissingEarlierTiers(player);
 		int total = totalHearts(player);
 		int cracked = Math.clamp(getCracked(player), 0, total - Vitality.BASE_HEARTS);
 		if (cracked != getCracked(player)) {
@@ -66,6 +67,28 @@ public final class HeartManager {
 		float cap = healthCap(player);
 		if (player.getHealth() > cap) {
 			player.setHealth(cap);
+		}
+	}
+
+	/**
+	 * Burnished was added below Kindled after worlds already existed. A player who has a later tier but is missing an
+	 * earlier one (in practice: Kindled without Burnished) is given the earlier ones, so their hearts don't drop.
+	 */
+	private static void grantMissingEarlierTiers(ServerPlayer player) {
+		Vitality[] tiers = Vitality.values();
+		int highest = 0;
+		for (Vitality v : tiers) {
+			if (hasAdvancement(player, v.ageId())) {
+				highest = v.tier;
+			}
+		}
+		for (int i = 0; i < highest - 1; i++) {
+			if (!hasAdvancement(player, tiers[i].ageId())) {
+				AdvancementHolder age = player.level().getServer().getAdvancements().get(tiers[i].ageId());
+				if (age != null) {
+					player.getAdvancements().award(age, "unlocked");
+				}
+			}
 		}
 	}
 

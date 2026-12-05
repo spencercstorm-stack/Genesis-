@@ -1,0 +1,54 @@
+{
+  "order": 25,
+  "title": "guide.genesis_hearts.tab.burnished",
+  "icon": "genesis_hearts:vessel_burnished",
+  "complete_when": {
+    "vitality_tier": 1
+  },
+  "content": [
+    {
+      "type": "heading",
+      "text": "guide.genesis_hearts.burnished.heading"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.burnished.needs"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.burnished.drop"
+    },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.vessel",
+      "pattern": [
+        " S ",
+        "SAS",
+        " S "
+      ],
+      "key": {
+        "S": "genesis_hearts:copper_spark",
+        "A": "minecraft:apple"
+      },
+      "result": "genesis_hearts:vessel_burnished"
+    },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.crystal",
+      "pattern": [
+        "XXX",
+        "XSX",
+        "XXX"
+      ],
+      "key": {
+        "S": "genesis_hearts:copper_spark",
+        "X": "minecraft:copper_ingot"
+      },
+      "result": "genesis_hearts:crystal_burnished"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.burnished.crystal"
+    }
+  ]
+}

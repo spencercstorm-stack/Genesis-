@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AEA",
+    "EAE",
+    "AEA"
+  ],
+  "key": {
+    "A": "genesis_hearts:warden_soul",
+    "E": "minecraft:echo_shard"
+  },
+  "result": {
+    "id": "genesis_hearts:vessel_echoing",
+    "count": 1
+  }
+}

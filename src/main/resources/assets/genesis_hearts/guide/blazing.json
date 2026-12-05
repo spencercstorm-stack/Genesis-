@@ -2,26 +2,57 @@
   "order": 50,
   "title": "guide.genesis_hearts.tab.blazing",
   "icon": "genesis_hearts:vessel_blazing",
-  "complete_when": { "vitality_tier": 3 },
-  "locked_unless": { "vitality_tier": 2 },
+  "complete_when": {
+    "vitality_tier": 4
+  },
+  "locked_unless": {
+    "vitality_tier": 3
+  },
   "locked_text": "guide.genesis_hearts.locked.blazing",
   "content": [
-    { "type": "heading", "text": "guide.genesis_hearts.blazing.heading" },
-    { "type": "text", "text": "guide.genesis_hearts.blazing.needs" },
-    { "type": "text", "text": "guide.genesis_hearts.blazing.drop" },
+    {
+      "type": "heading",
+      "text": "guide.genesis_hearts.blazing.heading"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.blazing.needs"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.blazing.drop"
+    },
     {
       "type": "recipe",
       "label": "guide.genesis_hearts.label.vessel",
-      "pattern": [" B ", "BNB", " B "],
-      "key": { "B": "genesis_hearts:blazing_heart", "N": "minecraft:nether_star" },
+      "pattern": [
+        " B ",
+        "BNB",
+        " B "
+      ],
+      "key": {
+        "B": "genesis_hearts:blazing_heart",
+        "N": "minecraft:nether_star"
+      },
       "result": "genesis_hearts:vessel_blazing"
     },
     {
       "type": "recipe",
       "label": "guide.genesis_hearts.label.crystal",
-      "ingredients": ["genesis_hearts:blazing_heart", "minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:blaze_powder"],
+      "pattern": [
+        "XXX",
+        "XSX",
+        "XXX"
+      ],
+      "key": {
+        "S": "genesis_hearts:blazing_heart",
+        "X": "minecraft:blaze_rod"
+      },
       "result": "genesis_hearts:crystal_blazing"
     },
-    { "type": "text", "text": "guide.genesis_hearts.blazing.crystal" }
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.blazing.crystal"
+    }
   ]
 }

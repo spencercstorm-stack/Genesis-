@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XSX",
+    "XXX"
+  ],
+  "key": {
+    "S": "genesis_hearts:copper_spark",
+    "X": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "genesis_hearts:crystal_burnished",
+    "count": 1
+  }
+}

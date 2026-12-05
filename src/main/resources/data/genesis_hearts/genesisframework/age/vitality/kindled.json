@@ -1,4 +1,5 @@
 {
+  "parent": "genesis_hearts:vitality/burnished",
   "criteria": {
     "unlocked": {
       "trigger": "minecraft:impossible"

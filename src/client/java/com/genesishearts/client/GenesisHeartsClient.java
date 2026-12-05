@@ -20,6 +20,12 @@ public class GenesisHeartsClient implements ClientModInitializer {
 		MenuScreens.register(GenesisHearts.CAMPFIRE_MENU, CampfireScreen::new);
 		KeyMappingHelper.registerKeyMapping(GUIDE_KEY);
 		BackpackClient.init();
+		// Genesis syncs which items are still age-locked for this player; locked gear uses the same check on both sides.
+		com.genesishearts.agelock.AgeLocks.clientUnlocked =
+			stack -> {
+				var ages = dev.mariany.genesisframework.client.GenesisFrameworkClient.getAgeManager();
+				return ages == null || ages.isUnlocked(stack);
+			};
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (GUIDE_KEY.consumeClick()) {
 				if (client.player != null && client.gui.screen() == null) {

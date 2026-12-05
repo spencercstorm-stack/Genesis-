@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "genesis_hearts:item/abyssal_heart"
+    "layer0": "genesis_hearts:item/warden_soul"
   }
 }

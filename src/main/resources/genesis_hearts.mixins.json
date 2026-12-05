@@ -4,9 +4,11 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"AbstractContainerMenuMixin",
+		"ArmorSlotMixin",
 		"CampfireBlockEntityAccessor",
 		"CampfireBlockEntityMixin",
 		"InventoryMenuMixin",
+		"ItemStackMixin",
 		"LivingEntityMixin",
 		"PlayerMixin",
 		"ServerPlayerMixin",

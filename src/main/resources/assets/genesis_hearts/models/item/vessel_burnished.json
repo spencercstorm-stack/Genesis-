@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "genesis_hearts:item/crystal_abyssal"
+    "layer0": "genesis_hearts:item/vessel_burnished"
   }
 }

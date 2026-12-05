@@ -207,6 +207,7 @@ public class GuideScreen extends Screen {
 				}
 				case GuideTab.Text text -> y = addText(text.text(), y, COLOR_TEXT) + 5;
 				case GuideTab.Status ignored -> y = addText(statusText(), y, COLOR_TEXT) + 5;
+				case GuideTab.ToolProgress ignored -> y = addText(toolProgressText(), y, COLOR_TEXT) + 5;
 				case GuideTab.Recipe recipe -> {
 					int width = Math.max(recipe.columns() * SLOT + 22 + SLOT, this.font.width(styled(recipe.label())));
 					int height = 11 + recipe.rows() * SLOT;
@@ -250,6 +251,33 @@ public class GuideScreen extends Screen {
 		int arrowX = x + recipe.columns() * SLOT + 4;
 		this.placed.add(new Arrow(arrowX, middle + 5));
 		this.placed.add(new Slot(recipe.result(), arrowX + 18, middle, true));
+	}
+
+	/** One line per Tools age: a tick once unlocked, otherwise the three counts. */
+	private Component toolProgressText() {
+		LocalPlayer player = this.minecraft.player;
+		if (player == null) {
+			return Component.empty();
+		}
+		net.minecraft.network.chat.MutableComponent text = Component.empty();
+		String[] previous = {"wooden", "stone", "copper", "iron", "diamond"};
+		for (com.genesishearts.agelock.ToolAge age : com.genesishearts.agelock.ToolAge.values()) {
+			if (age.ordinal() > 0) {
+				text.append("\n\n");
+			}
+			Component name = Component.translatable(age.translationKey());
+			if (com.genesishearts.agelock.ToolAges.isDone(player, age)) {
+				text.append(Component.translatable("guide.genesis_hearts.tool_progress.done", name));
+				continue;
+			}
+			text.append(Component.translatable("guide.genesis_hearts.tool_progress.age", name,
+				Component.translatable("guide.genesis_hearts.tool_progress." + previous[age.ordinal()]),
+				com.genesishearts.agelock.ToolAges.get(player, age, com.genesishearts.agelock.ToolAges.BLOCKS), age.blocks,
+				com.genesishearts.agelock.ToolAges.get(player, age, com.genesishearts.agelock.ToolAges.KILLS), age.kills,
+				Component.translatable(age.resource().getDescriptionId()),
+				com.genesishearts.agelock.ToolAges.get(player, age, com.genesishearts.agelock.ToolAges.RESOURCES), age.resources));
+		}
+		return text;
 	}
 
 	private Component statusText() {

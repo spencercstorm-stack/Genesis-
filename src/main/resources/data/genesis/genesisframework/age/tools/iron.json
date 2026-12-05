@@ -1,0 +1,20 @@
+{
+  "parent": "genesis:tools/copper",
+  "criteria": {
+    "mastered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.tools.iron.description"
+    },
+    "icon": {
+      "id": "minecraft:iron_pickaxe"
+    }
+  },
+  "items": [
+    "#genesis:iron_tools",
+    "#genesis:golden_tools"
+  ]
+}

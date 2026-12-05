@@ -1,6 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": ["genesis_hearts:vital_shard", "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot"],
-  "result": { "id": "genesis_hearts:crystal_kindled", "count": 1 }
+  "pattern": [
+    "XXX",
+    "XSX",
+    "XXX"
+  ],
+  "key": {
+    "S": "genesis_hearts:vital_shard",
+    "X": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "genesis_hearts:crystal_kindled",
+    "count": 1
+  }
 }

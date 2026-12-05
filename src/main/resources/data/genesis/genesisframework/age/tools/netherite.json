@@ -1,0 +1,24 @@
+{
+  "parent": "genesis:tools/diamond",
+  "criteria": {
+    "mastered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.tools.netherite.description"
+    },
+    "icon": {
+      "id": "minecraft:netherite_pickaxe"
+    }
+  },
+  "items": [
+    "minecraft:netherite_sword",
+    "minecraft:netherite_shovel",
+    "minecraft:netherite_pickaxe",
+    "minecraft:netherite_axe",
+    "minecraft:netherite_hoe",
+    "minecraft:netherite_spear"
+  ]
+}
