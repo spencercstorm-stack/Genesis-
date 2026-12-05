@@ -7,7 +7,7 @@
 	"authors": [
 		"Piemancoolman123"
 	],
-	"license": "All-Rights-Reserved",
+	"license": "MIT",
 	"icon": "assets/genesis_hearts/icon.png",
 	"environment": "*",
 	"entrypoints": {
