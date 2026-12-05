@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "genesis_hearts",
+	"version": "${version}",
+	"name": "Genesis Hearts+",
+	"description": "Vitality ages for Genesis: start with 5 hearts, earn up to 30. Deaths crack hearts that must be repaired with Heart Crystals.",
+	"authors": [
+		"Piemancoolman123"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/genesis_hearts/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.genesishearts.GenesisHearts"
+		],
+		"client": [
+			"com.genesishearts.client.GenesisHeartsClient"
+		]
+	},
+	"mixins": [
+		"genesis_hearts.mixins.json",
+		{
+			"config": "genesis_hearts.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"genesis": ">=1.9.1",
+		"genesisframework": ">=1.4.0"
+	}
+}

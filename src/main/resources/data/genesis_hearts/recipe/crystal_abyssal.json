@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["genesis_hearts:abyssal_heart", "minecraft:echo_shard", "minecraft:echo_shard"],
+  "result": { "id": "genesis_hearts:crystal_abyssal", "count": 1 }
+}

@@ -1,0 +1,16 @@
+{
+  "parent": "genesis_hearts:vitality/blazing",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.vitality.abyssal.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:vessel_abyssal"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["genesis_hearts:blazing_heart", "minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:blaze_powder", "minecraft:blaze_powder"],
+  "result": { "id": "genesis_hearts:crystal_blazing", "count": 1 }
+}

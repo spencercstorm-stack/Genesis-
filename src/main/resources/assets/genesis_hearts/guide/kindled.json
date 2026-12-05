@@ -1,0 +1,25 @@
+{
+  "order": 30,
+  "title": "guide.genesis_hearts.tab.kindled",
+  "icon": "genesis_hearts:vessel_kindled",
+  "complete_when": { "vitality_tier": 1 },
+  "content": [
+    { "type": "heading", "text": "guide.genesis_hearts.kindled.heading" },
+    { "type": "text", "text": "guide.genesis_hearts.kindled.needs" },
+    { "type": "text", "text": "guide.genesis_hearts.kindled.drop" },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.vessel",
+      "pattern": [" S ", "SAS", " S "],
+      "key": { "S": "genesis_hearts:vital_shard", "A": "minecraft:golden_apple" },
+      "result": "genesis_hearts:vessel_kindled"
+    },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.crystal",
+      "ingredients": ["genesis_hearts:vital_shard", "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot"],
+      "result": "genesis_hearts:crystal_kindled"
+    },
+    { "type": "text", "text": "guide.genesis_hearts.kindled.crystal" }
+  ]
+}

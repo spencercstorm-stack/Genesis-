@@ -1,0 +1,27 @@
+{
+  "order": 40,
+  "title": "guide.genesis_hearts.tab.gemmed",
+  "icon": "genesis_hearts:vessel_gemmed",
+  "complete_when": { "vitality_tier": 2 },
+  "locked_unless": { "vitality_tier": 1 },
+  "locked_text": "guide.genesis_hearts.locked.gemmed",
+  "content": [
+    { "type": "heading", "text": "guide.genesis_hearts.gemmed.heading" },
+    { "type": "text", "text": "guide.genesis_hearts.gemmed.needs" },
+    { "type": "text", "text": "guide.genesis_hearts.gemmed.drop" },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.vessel",
+      "pattern": ["GDG", "D D", "GDG"],
+      "key": { "G": "genesis_hearts:heart_gem", "D": "minecraft:diamond" },
+      "result": "genesis_hearts:vessel_gemmed"
+    },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.crystal",
+      "ingredients": ["genesis_hearts:heart_gem", "minecraft:diamond", "minecraft:diamond"],
+      "result": "genesis_hearts:crystal_gemmed"
+    },
+    { "type": "text", "text": "guide.genesis_hearts.gemmed.crystal" }
+  ]
+}

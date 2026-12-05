@@ -1,0 +1,27 @@
+{
+  "order": 60,
+  "title": "guide.genesis_hearts.tab.abyssal",
+  "icon": "genesis_hearts:vessel_abyssal",
+  "complete_when": { "vitality_tier": 4 },
+  "locked_unless": { "vitality_tier": 3 },
+  "locked_text": "guide.genesis_hearts.locked.abyssal",
+  "content": [
+    { "type": "heading", "text": "guide.genesis_hearts.abyssal.heading" },
+    { "type": "text", "text": "guide.genesis_hearts.abyssal.needs" },
+    { "type": "text", "text": "guide.genesis_hearts.abyssal.drop" },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.vessel",
+      "pattern": ["AEA", "EAE"],
+      "key": { "A": "genesis_hearts:abyssal_heart", "E": "minecraft:echo_shard" },
+      "result": "genesis_hearts:vessel_abyssal"
+    },
+    {
+      "type": "recipe",
+      "label": "guide.genesis_hearts.label.crystal",
+      "ingredients": ["genesis_hearts:abyssal_heart", "minecraft:echo_shard", "minecraft:echo_shard"],
+      "result": "genesis_hearts:crystal_abyssal"
+    },
+    { "type": "text", "text": "guide.genesis_hearts.abyssal.crystal" }
+  ]
+}

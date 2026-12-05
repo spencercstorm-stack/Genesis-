@@ -1,0 +1,16 @@
+{
+  "parent": "genesis_hearts:vitality/kindled",
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.vitality.gemmed.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:vessel_gemmed"
+    }
+  }
+}

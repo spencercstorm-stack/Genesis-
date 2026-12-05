@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "com.genesishearts.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"CampfireBlockEntityAccessor",
+		"CampfireBlockEntityMixin",
+		"LivingEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

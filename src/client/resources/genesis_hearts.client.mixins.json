@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.genesishearts.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"HudMixin",
+		"InventoryScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

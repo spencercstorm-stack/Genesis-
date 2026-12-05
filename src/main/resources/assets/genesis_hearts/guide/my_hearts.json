@@ -1,0 +1,10 @@
+{
+  "order": 20,
+  "title": "guide.genesis_hearts.tab.my_hearts",
+  "icon": "minecraft:golden_apple",
+  "content": [
+    { "type": "heading", "text": "guide.genesis_hearts.tab.my_hearts" },
+    { "type": "status" },
+    { "type": "text", "text": "guide.genesis_hearts.my_hearts.command" }
+  ]
+}

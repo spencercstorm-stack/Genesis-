@@ -1,0 +1,8 @@
+﻿inter.ttf and inter_bold.ttf are Inter Regular and Inter Bold by Rasmus Andersson (https://rsms.me/inter/).
+Copyright (c) 2016 The Inter Project Authors.
+
+Inter is licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+
+The font is bundled unmodified and is used for the "Clean" text option in the
+Genesis Hearts+ guide.

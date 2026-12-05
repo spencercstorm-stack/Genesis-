@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "unlocked": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "age.genesis_hearts.vitality.kindled.description"
+    },
+    "icon": {
+      "id": "genesis_hearts:vessel_kindled"
+    }
+  }
+}

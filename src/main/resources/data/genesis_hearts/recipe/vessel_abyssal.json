@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["AEA", "EAE"],
+  "key": {
+    "A": "genesis_hearts:abyssal_heart",
+    "E": "minecraft:echo_shard"
+  },
+  "result": { "id": "genesis_hearts:vessel_abyssal", "count": 1 }
+}

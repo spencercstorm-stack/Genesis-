@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["genesis_hearts:heart_gem", "minecraft:diamond", "minecraft:diamond"],
+  "result": { "id": "genesis_hearts:crystal_gemmed", "count": 1 }
+}
