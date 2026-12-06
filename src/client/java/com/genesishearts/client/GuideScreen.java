@@ -35,14 +35,16 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Genesis Hearts+ guide: a panel with clickable tabs down the left and scrollable content on the right.
- * Tabs come from JSON files (see {@link GuideLoader}); this class only lays them out and draws them.
+ * The Genesis Hearts+ progress screen: live heart status and tool-age progress, with a button to the wiki for
+ * everything else. Tabs come from JSON files (see {@link GuideLoader}); this class only lays them out and draws them.
  */
 public class GuideScreen extends Screen {
 	private static final Identifier LOCK_SPRITE = GenesisHearts.id("guide/locked");
 	/** Inter, bundled in assets/genesis_hearts/font; used when the Clean font option is on. */
 	private static final FontDescription READABLE_FONT = new FontDescription.Resource(GenesisHearts.id("readable"));
 	private static final FontDescription READABLE_BOLD_FONT = new FontDescription.Resource(GenesisHearts.id("readable_bold"));
+
+	private static final java.net.URI WIKI = java.net.URI.create("https://github.com/spencercstorm-stack/Genesis-/wiki");
 
 	private static final int MAX_WIDTH = 380;
 	private static final int MAX_HEIGHT = 240;
@@ -73,7 +75,16 @@ public class GuideScreen extends Screen {
 	/** Laid-out content for the selected tab, positioned relative to the top of the content area. */
 	private final List<Placed> placed = new ArrayList<>();
 
-	private sealed interface Placed permits Line, Slot, Arrow {}
+	private sealed interface Placed permits Line, Slot, Arrow, ToolCard, ToolDone, HeartStatus {}
+
+	/** The graphical heart status (stat boxes and a row per group of hearts). */
+	private record HeartStatus(int y) implements Placed {}
+
+	/** A Tools age with its three progress bars. */
+	private record ToolCard(com.genesishearts.agelock.ToolAge age, int x, int y, boolean active) implements Placed {}
+
+	/** A one-line row for an unlocked Tools age. */
+	private record ToolDone(com.genesishearts.agelock.ToolAge age, int x, int y) implements Placed {}
 
 	private record Line(FormattedCharSequence text, int x, int y, int color) implements Placed {}
 
@@ -114,6 +125,12 @@ public class GuideScreen extends Screen {
 			})
 			.bounds(this.left + this.panelWidth - PAD - 96, this.top + 4, 96, 14)
 			.tooltip(Tooltip.create(fontTip))
+			.build());
+		// Everything that isn't live progress lives on the wiki now.
+		this.addRenderableWidget(Button.builder(Component.translatable("guide.genesis_hearts.wiki"),
+				net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLink(this, WIKI))
+			.bounds(this.left + this.panelWidth - PAD - 96 - 4 - 50, this.top + 4, 50, 14)
+			.tooltip(Tooltip.create(Component.translatable("guide.genesis_hearts.wiki.tooltip")))
 			.build());
 		layout();
 	}
@@ -206,8 +223,11 @@ public class GuideScreen extends Screen {
 					y = addText(heading.text().copy().withStyle(ChatFormatting.BOLD), y, COLOR_HEADING) + 3;
 				}
 				case GuideTab.Text text -> y = addText(text.text(), y, COLOR_TEXT) + 5;
-				case GuideTab.Status ignored -> y = addText(statusText(), y, COLOR_TEXT) + 5;
-				case GuideTab.ToolProgress ignored -> y = addText(toolProgressText(), y, COLOR_TEXT) + 5;
+				case GuideTab.Status ignored -> {
+					this.placed.add(new HeartStatus(y));
+					y += HeartStatusRenderer.HEIGHT + 4;
+				}
+				case GuideTab.ToolProgress ignored -> y = placeToolProgress(y);
 				case GuideTab.Recipe recipe -> {
 					int width = Math.max(recipe.columns() * SLOT + 22 + SLOT, this.font.width(styled(recipe.label())));
 					int height = 11 + recipe.rows() * SLOT;
@@ -253,49 +273,32 @@ public class GuideScreen extends Screen {
 		this.placed.add(new Slot(recipe.result(), arrowX + 18, middle, true));
 	}
 
-	/** One line per Tools age: a tick once unlocked, otherwise the three counts. */
-	private Component toolProgressText() {
+	/** Unlocked ages as one-line rows, then a card with three bars for each age still to earn (the first highlighted). */
+	private int placeToolProgress(int y) {
 		LocalPlayer player = this.minecraft.player;
 		if (player == null) {
-			return Component.empty();
+			return y;
 		}
-		net.minecraft.network.chat.MutableComponent text = Component.empty();
-		String[] previous = {"wooden", "stone", "copper", "iron", "diamond"};
+		com.genesishearts.agelock.ToolAge current = ToolProgressRenderer.current(player);
+		boolean anyDone = false;
 		for (com.genesishearts.agelock.ToolAge age : com.genesishearts.agelock.ToolAge.values()) {
-			if (age.ordinal() > 0) {
-				text.append("\n\n");
-			}
-			Component name = Component.translatable(age.translationKey());
 			if (com.genesishearts.agelock.ToolAges.isDone(player, age)) {
-				text.append(Component.translatable("guide.genesis_hearts.tool_progress.done", name));
-				continue;
+				this.placed.add(new ToolDone(age, 0, y));
+				y += ToolProgressRenderer.DONE_HEIGHT;
+				anyDone = true;
 			}
-			text.append(Component.translatable("guide.genesis_hearts.tool_progress.age", name,
-				Component.translatable("guide.genesis_hearts.tool_progress." + previous[age.ordinal()]),
-				com.genesishearts.agelock.ToolAges.get(player, age, com.genesishearts.agelock.ToolAges.BLOCKS), age.blocks,
-				com.genesishearts.agelock.ToolAges.get(player, age, com.genesishearts.agelock.ToolAges.KILLS), age.kills,
-				Component.translatable(age.resource().getDescriptionId()),
-				com.genesishearts.agelock.ToolAges.get(player, age, com.genesishearts.agelock.ToolAges.RESOURCES), age.resources));
 		}
-		return text;
-	}
-
-	private Component statusText() {
-		LocalPlayer player = this.minecraft.player;
-		if (player == null) {
-			return Component.empty();
+		if (anyDone) {
+			y += 3;
 		}
-		int total = Math.round(player.getMaxHealth() / 2.0F);
-		int cracked = HeartManager.getCracked(player);
-		int unlocked = GuideCondition.unlockedTiers(player);
-		Component next;
-		if (unlocked >= Vitality.values().length) {
-			next = Component.translatable("guide.genesis_hearts.status.done");
-		} else {
-			Vitality v = Vitality.byTier(unlocked + 1);
-			next = Component.translatable("guide.genesis_hearts.status.next", v.displayName(), v.prerequisiteName, v.displayName());
+		for (com.genesishearts.agelock.ToolAge age : com.genesishearts.agelock.ToolAge.values()) {
+			if (!com.genesishearts.agelock.ToolAges.isDone(player, age)) {
+				y += 2; // room for the highlight border
+				this.placed.add(new ToolCard(age, 0, y, age == current));
+				y += ToolProgressRenderer.CARD_HEIGHT + 4;
+			}
 		}
-		return Component.translatable("guide.genesis_hearts.status", total - cracked, total, cracked, unlocked, next);
+		return y + 2;
 	}
 
 	// ---- input ----------------------------------------------------------------------------------
@@ -440,6 +443,19 @@ public class GuideScreen extends Screen {
 			switch (p) {
 				case Line line -> graphics.text(this.font, line.text(), x0 + line.x(), y0 + line.y(), line.color(), false);
 				case Arrow arrow -> graphics.text(this.font, "→", x0 + arrow.x(), y0 + arrow.y(), COLOR_TEXT, false);
+				case ToolCard card -> {
+					if (this.minecraft.player != null) {
+						ToolProgressRenderer.drawCard(graphics, this.font, this::styled, this.minecraft.player, card.age(),
+							x0 + card.x() + 2, y0 + card.y(), this.contentWidth - 4, card.active(), 0xFFDCD6C8);
+					}
+				}
+				case HeartStatus status -> {
+					if (this.minecraft.player != null) {
+						HeartStatusRenderer.draw(graphics, this.font, this::styled, this.minecraft.player, x0 + 2, y0 + status.y(), this.contentWidth - 4);
+					}
+				}
+				case ToolDone done -> ToolProgressRenderer.drawDone(graphics, this.font, this::styled, done.age(),
+					x0 + done.x(), y0 + done.y(), this.contentWidth);
 				case Slot slot -> {
 					int sx = x0 + slot.x(), sy = y0 + slot.y();
 					graphics.fill(sx, sy, sx + 18, sy + 18, 0xFFFFFFFF);

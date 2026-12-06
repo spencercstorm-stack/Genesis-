@@ -7,13 +7,16 @@ progression-based heart system, an in-game guide, and campfire cooking changes.
 
 - **Vitality ages:** you start with 5 hearts and raise your max to 10, 15, 20, 25 and 30 by unlocking five new
   Genesis ages (Burnished, Kindled, Gemmed, Blazing, Echoing). Each needs the matching Genesis age, the previous Vitality
-  age, and a Heart Vessel crafted from a rare drop.
+  age, and a Heart Vessel crafted from a rare drop. A vessel unlocks 5 empty hearts; fill each with a Heart Crystal.
+  Each age's hearts have their own colour in the health bar.
 - **Cracked hearts:** dying cracks your highest working heart instead of taking an age away. Cracked hearts show
   grey and can't be healed into. Repair them with the matching tier's Heart Crystal. The first 5 hearts never crack.
 - **Rare drops:** Copper Sparks (copper ore), Vital Shards (iron ore), Heart Gems (diamond ore), Blaze Souls
   (Blazes) and Warden Souls (5-8 from every Warden).
-- **Guide:** press **G**, or click the book next to the recipe book. It's a tabbed panel with live heart status,
-  recipes, progress checkmarks and spoiler locks. There's an optional clean font (Inter) for easier reading.
+- **Progress screen:** press **G**, or click the book next to the recipe book, to see your hearts and Tool Age
+  progress live, with a button to the [wiki](https://github.com/spencercstorm-stack/Genesis-/wiki) for everything else.
+  There's an optional clean font (Inter) for easier reading.
+- **Every recipe from the start:** the recipe book shows all recipes as soon as you join; nothing to discover.
 - **Campfires:** cooked food stays on the fire. Sneak + right-click a campfire to open a furnace-style menu showing
   all four slots, one item each.
 - **Backpacks:** a backpack slot in the inventory (above the offhand) and five packs, each tied to a Storage age:

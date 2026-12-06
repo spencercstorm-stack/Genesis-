@@ -181,10 +181,12 @@ def crystal(tier):
 # ---- vessels: a heart-shaped glass flask -------------------------------------------------------
 
 def vessel(tier):
+    """Glass like vanilla potion bottles: a light blue outline (bright on the lit top-left, darker blue on the right
+    and bottom), fully clear wherever there's no liquid, and a few glints on the glass."""
     r = RAMPS[tier]
-    glass_o = hexc("#2b3a44")
-    glass = hexc("#c9e4ee")
-    glass_hi = hexc("#ffffff")
+    glass_hi = hexc("#d4e5f7")  # vanilla bottle colours
+    glass_mid = hexc("#b3cfec")
+    glass_lo = hexc("#5d8fc2")
     cork = [hexc("#4a2d17"), hexc("#7b4f2c"), hexc("#a8744a")]
     img = blank()
     # heart-shaped body (the same 12x10 heart as the crystals, moved down 2 to make room for the neck)
@@ -196,10 +198,14 @@ def vessel(tier):
         for x in range(16):
             if not m[y][x]:
                 continue
-            if is_edge(m, x, y) or (y == notch and x in (7, 8)):
-                img[y][x] = glass_o
+            if is_edge(m, x, y):
+                if x < CX:
+                    img[y][x] = glass_hi if y < surface + 3 else glass_mid if y < surface + 5 else glass_lo
+                else:
+                    up_open = not m[y - 1][x]
+                    img[y][x] = glass_mid if up_open and y <= notch else glass_lo
                 continue
-            # liquid fills the lower part, glass tint above
+            # liquid fills the lower part; above it the glass is clear
             if y >= surface:
                 shade = 3 if x < 7 else 2
                 if y >= surface + 3 or x >= 11:
@@ -207,25 +213,14 @@ def vessel(tier):
                 if y == surface:
                     shade = 4  # surface
                 img[y][x] = r[max(1, shade)]
-            else:
-                img[y][x] = glass
-    # cork (rows 1-2) and a short neck dropping into the notch between the lobes
+    # cork (rows 1-2) and a short clear glass neck dropping into the body between the lobes
     for x in range(6, 10):
         put(img, x, 1, cork[0])
         put(img, x, 2, cork[2] if x < 8 else cork[1])
     for y in range(3, notch):
-        put(img, 6, y, glass_o); put(img, 9, y, glass_o)
-        put(img, 7, y, glass_hi if y == 3 else glass); put(img, 8, y, glass)
-    for x in (7, 8):
-        put(img, x, notch, glass)
-    # glass shine on the left
-    for (x, y) in ((3, notch), (3, notch + 1), (4, notch - 1)):
-        if m[y][x] and not is_edge(m, x, y):
-            put(img, x, y, glass_hi)
-    # bubbles
-    for (x, y) in ((9, surface + 2), (6, surface + 3)):
-        if m[y][x] and not is_edge(m, x, y):
-            put(img, x, y, r[5])
+        put(img, 6, y, glass_mid); put(img, 9, y, glass_lo)
+        put(img, 7, y, CLEAR); put(img, 8, y, CLEAR)
+    # no glints or bubbles inside: just clear glass and liquid
     return img
 
 

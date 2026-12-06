@@ -1,0 +1,14 @@
+{
+  "item.heart_crystal.chime": {
+    "sounds": [
+      "genesis_hearts:item/heart_crystal/chime1"
+    ],
+    "subtitle": "subtitles.genesis_hearts.item.heart_crystal.chime"
+  },
+  "item.heart_crystal.fill": {
+    "sounds": [
+      "genesis_hearts:item/heart_crystal/fill"
+    ],
+    "subtitle": "subtitles.genesis_hearts.item.heart_crystal.fill"
+  }
+}

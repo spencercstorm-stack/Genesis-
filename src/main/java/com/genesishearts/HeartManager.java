@@ -41,6 +41,21 @@ public final class HeartManager {
 		return cracked == null ? 0 : cracked;
 	}
 
+	public static int getUnfilled(Player player) {
+		Integer unfilled = player.getAttachedOrElse(GenesisHearts.UNFILLED, 0);
+		return unfilled == null ? 0 : unfilled;
+	}
+
+	/** Hearts the player can't heal into: cracked ones plus unlocked ones not filled yet. */
+	public static int getMissing(Player player) {
+		return getCracked(player) + getUnfilled(player);
+	}
+
+	/** A Heart Vessel adds its 5 hearts empty; Heart Crystals fill them. */
+	public static void addUnfilled(ServerPlayer player, int hearts) {
+		player.setAttached(GenesisHearts.UNFILLED, getUnfilled(player) + hearts);
+	}
+
 	public static int totalHearts(ServerPlayer player) {
 		return Vitality.maxHeartsFor(unlockedTiers(player));
 	}
@@ -52,6 +67,10 @@ public final class HeartManager {
 		int cracked = Math.clamp(getCracked(player), 0, total - Vitality.BASE_HEARTS);
 		if (cracked != getCracked(player)) {
 			player.setAttached(GenesisHearts.CRACKED, cracked);
+		}
+		int unfilled = Math.clamp(getUnfilled(player), 0, total - Vitality.BASE_HEARTS - cracked);
+		if (unfilled != getUnfilled(player)) {
+			player.setAttached(GenesisHearts.UNFILLED, unfilled);
 		}
 
 		AttributeInstance maxHealth = player.getAttribute(Attributes.MAX_HEALTH);
@@ -92,17 +111,17 @@ public final class HeartManager {
 		}
 	}
 
-	/** Highest health the player can heal to: max health minus cracked hearts. */
+	/** Highest health the player can heal to: max health minus cracked and unfilled hearts. */
 	public static float healthCap(LivingEntity entity) {
 		if (!(entity instanceof Player player)) {
 			return entity.getMaxHealth();
 		}
-		return Math.max(1.0F, entity.getMaxHealth() - 2.0F * getCracked(player));
+		return Math.max(1.0F, entity.getMaxHealth() - 2.0F * getMissing(player));
 	}
 
 	/** Used by the setHealth mixin. */
 	public static float clampHealth(Player player, float health) {
-		if (getCracked(player) <= 0) {
+		if (getMissing(player) <= 0) {
 			return health;
 		}
 		return Math.min(health, healthCap(player));
@@ -112,7 +131,7 @@ public final class HeartManager {
 	public static void onDeathRespawn(ServerPlayer player) {
 		int total = totalHearts(player);
 		int cracked = getCracked(player);
-		int working = total - cracked;
+		int working = total - cracked - getUnfilled(player);
 		if (working > Vitality.BASE_HEARTS) {
 			cracked++;
 			player.setAttached(GenesisHearts.CRACKED, cracked);
@@ -127,29 +146,33 @@ public final class HeartManager {
 		player.setHealth(healthCap(player));
 	}
 
-	/** The tier of the next cracked heart to repair, or 0 if none are cracked. */
+	/** The tier of the next heart a crystal would restore (the lowest missing one), or 0 if none are missing. */
 	public static int nextRepairTier(ServerPlayer player) {
-		int cracked = getCracked(player);
-		if (cracked <= 0) {
+		int missing = getMissing(player);
+		if (missing <= 0) {
 			return 0;
 		}
-		int total = totalHearts(player);
-		return Vitality.tierOfHeart(total - cracked + 1);
+		return Vitality.tierOfHeart(totalHearts(player) - missing + 1);
 	}
 
+	/** One crystal: repairs a cracked heart first (they're lower in the bar), otherwise fills an empty one. */
 	public static void repairOne(ServerPlayer player) {
-		int cracked = Math.max(0, getCracked(player) - 1);
-		player.setAttached(GenesisHearts.CRACKED, cracked);
+		if (getCracked(player) > 0) {
+			player.setAttached(GenesisHearts.CRACKED, getCracked(player) - 1);
+		} else {
+			player.setAttached(GenesisHearts.UNFILLED, Math.max(0, getUnfilled(player) - 1));
+		}
 		refresh(player);
 		player.heal(2.0F);
 		int total = totalHearts(player);
-		player.sendSystemMessage(Component.translatable("message.genesis_hearts.heart_repaired", total - cracked, total)
+		player.sendSystemMessage(Component.translatable("message.genesis_hearts.heart_repaired", total - getMissing(player), total)
 			.withStyle(ChatFormatting.GREEN));
 	}
 
 	public static Component status(ServerPlayer player) {
 		int total = totalHearts(player);
 		int cracked = getCracked(player);
-		return Component.translatable("message.genesis_hearts.status", total - cracked, total, cracked, unlockedTiers(player));
+		int unfilled = getUnfilled(player);
+		return Component.translatable("message.genesis_hearts.status", total - cracked - unfilled, total, cracked, unfilled, unlockedTiers(player));
 	}
 }

@@ -74,9 +74,10 @@ public class VesselItem extends Item {
 					.withStyle(ChatFormatting.YELLOW), true);
 				return stack;
 			}
+			HeartManager.addUnfilled(player, Vitality.BASE_HEARTS); // 5 new hearts, empty until crystals fill them
 			HeartManager.refresh(player);
-			player.setHealth(HeartManager.healthCap(player));
-			player.sendSystemMessage(Component.translatable("message.genesis_hearts.vessel_used", vitality.displayName(), vitality.maxHearts)
+			player.sendSystemMessage(Component.translatable("message.genesis_hearts.vessel_used", vitality.displayName(),
+					Component.translatable("item.genesis_hearts.crystal_" + vitality.name))
 				.withStyle(ChatFormatting.GOLD));
 		}
 		return super.finishUsingItem(stack, level, entity);
@@ -84,7 +85,7 @@ public class VesselItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
-		builder.accept(Component.translatable("tooltip.genesis_hearts.vessel", vitality.maxHearts).withStyle(ChatFormatting.GRAY));
+		builder.accept(Component.translatable("tooltip.genesis_hearts.vessel", vitality.minHearts() + 1, vitality.maxHearts).withStyle(ChatFormatting.GRAY));
 		builder.accept(Component.translatable("tooltip.genesis_hearts.requires", vitality.prerequisiteName).withStyle(ChatFormatting.DARK_GRAY));
 	}
 }

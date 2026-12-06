@@ -9,10 +9,6 @@
     },
     {
       "type": "status"
-    },
-    {
-      "type": "text",
-      "text": "guide.genesis_hearts.my_hearts.command"
     }
   ]
 }

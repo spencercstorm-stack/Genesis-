@@ -5,7 +5,10 @@
 	"client": [
 		"AbstractContainerScreenMixin",
 		"AbstractRecipeBookScreenMixin",
+		"BossHealthOverlayAccessor",
 		"ContainerScreenAccessor",
+		"FirstPersonHandsMixin",
+		"HudAccessor",
 		"HudMixin",
 		"InventoryScreenMixin",
 		"RecipeBookScreenAccessor"

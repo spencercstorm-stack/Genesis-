@@ -19,6 +19,8 @@ public class GenesisHeartsClient implements ClientModInitializer {
 		// Cracked-heart rendering is done in HudMixin; the cracked count is synced via the CRACKED attachment.
 		MenuScreens.register(GenesisHearts.CAMPFIRE_MENU, CampfireScreen::new);
 		KeyMappingHelper.registerKeyMapping(GUIDE_KEY);
+		KeyMappingHelper.registerKeyMapping(ToolTracker.PIN_KEY);
+		ToolTracker.init();
 		BackpackClient.init();
 		// Genesis syncs which items are still age-locked for this player; locked gear uses the same check on both sides.
 		com.genesishearts.agelock.AgeLocks.clientUnlocked =

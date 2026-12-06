@@ -13,14 +13,6 @@
     },
     {
       "type": "tool_progress"
-    },
-    {
-      "type": "heading",
-      "text": "guide.genesis_hearts.tool_ages.locks_heading"
-    },
-    {
-      "type": "text",
-      "text": "guide.genesis_hearts.tool_ages.locks"
     }
   ]
 }

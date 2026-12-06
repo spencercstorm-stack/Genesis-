@@ -38,10 +38,11 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.food.FoodProperties;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
@@ -65,7 +66,22 @@ public class GenesisHearts implements ModInitializer {
 		.copyOnDeath()
 		.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
 
-	private static final FoodProperties MAGIC_FOOD = new FoodProperties.Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build();
+	/**
+	 * Number of unlocked hearts not filled yet. A Heart Vessel unlocks 5 empty hearts; each Heart Crystal fills one.
+	 * They sit above the cracked hearts in the health bar: [working][cracked][unfilled].
+	 */
+	public static final AttachmentType<Integer> UNFILLED = AttachmentRegistry.create(id("unfilled_hearts"), builder -> builder
+		.initializer(() -> 0)
+		.persistent(Codec.INT)
+		.copyOnDeath()
+		.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
+
+	/**
+	 * Game time a Heart Crystal ritual started, while one runs (see CrystalItem). Not saved: logging out or dying
+	 * cancels it. Synced to that player's client, which animates the crystal from it.
+	 */
+	public static final AttachmentType<Long> CRYSTAL_RITUAL = AttachmentRegistry.create(id("crystal_ritual"), builder -> builder
+		.syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.targetOnly()));
 
 	// Special drops
 	public static final Item COPPER_SPARK = register("copper_spark", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
@@ -80,6 +96,10 @@ public class GenesisHearts implements ModInitializer {
 	public static final Item VESSEL_GEMMED = vessel(Vitality.GEMMED, Rarity.RARE);
 	public static final Item VESSEL_BLAZING = vessel(Vitality.BLAZING, Rarity.RARE);
 	public static final Item VESSEL_ECHOING = vessel(Vitality.ECHOING, Rarity.EPIC);
+
+	// Heart Crystal sounds: amethyst chimes while it is used, a shimmer when the heart fills
+	public static final SoundEvent CRYSTAL_CHIME = sound("item.heart_crystal.chime");
+	public static final SoundEvent CRYSTAL_FILL = sound("item.heart_crystal.fill");
 
 	// Heart Crystals (repair one cracked heart of their tier)
 	public static final Item CRYSTAL_BURNISHED = crystal(Vitality.BURNISHED, Rarity.UNCOMMON);
@@ -117,17 +137,28 @@ public class GenesisHearts implements ModInitializer {
 
 	private static Item vessel(Vitality v, Rarity rarity) {
 		return register("vessel_" + v.name, p -> new VesselItem(v, p),
-			new Item.Properties().stacksTo(16).rarity(rarity).food(MAGIC_FOOD, Consumables.defaultFood().consumeSeconds(2.0F).build()));
+			// drunk like a potion: drinking sound and pose, no eating crumbs
+			// not food (food burps when you finish): a plain consumable can always be used, even on a full hunger bar
+			new Item.Properties().stacksTo(16).rarity(rarity).component(DataComponents.CONSUMABLE, Consumables.defaultDrink().consumeSeconds(2.0F).build()));
 	}
 
 	private static Item crystal(Vitality v, Rarity rarity) {
-		return register("crystal_" + v.name, p -> new CrystalItem(v, p),
-			new Item.Properties().stacksTo(16).rarity(rarity).food(MAGIC_FOOD, Consumables.defaultFood().consumeSeconds(1.2F).build()));
+		// not eaten or held: one click starts CrystalItem's ritual
+		return register("crystal_" + v.name, p -> new CrystalItem(v, p), new Item.Properties().stacksTo(16).rarity(rarity));
+	}
+
+	private static SoundEvent sound(String name) {
+		Identifier id = id(name);
+		return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
 	}
 
 	@Override
 	public void onInitialize() {
 		ServerPlayerEvents.JOIN.register(HeartManager::refresh);
+		// Every recipe is in the recipe book from the start: no discovering them. Only adds ones the player doesn't
+		// know yet, so after the first join (or a datapack adding recipes) there's nothing to send.
+		ServerPlayerEvents.JOIN.register(player -> player.getRecipeBook()
+			.addRecipes(player.level().getServer().getRecipeManager().getLearnableRecipes(), player));
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			if (alive) {
 				HeartManager.refresh(newPlayer); // e.g. returning from the End
@@ -138,6 +169,9 @@ public class GenesisHearts implements ModInitializer {
 
 		// Re-check once a second so age grants (including /age commands) apply right away.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				CrystalItem.tickRitual(player);
+			}
 			if (server.getTickCount() % 20 == 0) {
 				for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 					HeartManager.refresh(player);
