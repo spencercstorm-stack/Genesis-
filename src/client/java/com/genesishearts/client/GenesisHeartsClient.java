@@ -18,6 +18,7 @@ public class GenesisHeartsClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		// Cracked-heart rendering is done in HudMixin; the cracked count is synced via the CRACKED attachment.
 		MenuScreens.register(GenesisHearts.CAMPFIRE_MENU, CampfireScreen::new);
+		MenuScreens.register(GenesisHearts.ENCHANTER_MENU, EnchanterScreen::new);
 		KeyMappingHelper.registerKeyMapping(GUIDE_KEY);
 		KeyMappingHelper.registerKeyMapping(ToolTracker.PIN_KEY);
 		ToolTracker.init();

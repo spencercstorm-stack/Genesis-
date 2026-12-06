@@ -112,6 +112,10 @@ public class GenesisHearts implements ModInitializer {
 	public static final MenuType<CampfireMenu> CAMPFIRE_MENU = Registry.register(BuiltInRegistries.MENU, id("campfire"),
 		new MenuType<>(CampfireMenu::new, FeatureFlags.VANILLA_SET));
 
+	/** The reworked enchanting table (Codex and Arcane Points). */
+	public static final MenuType<com.genesishearts.enchanting.EnchanterMenu> ENCHANTER_MENU = Registry.register(BuiltInRegistries.MENU, id("enchanter"),
+		new MenuType<>(com.genesishearts.enchanting.EnchanterMenu::new, FeatureFlags.VANILLA_SET));
+
 	// Backpacks, one per Storage age
 	public static final Map<BackpackTier, Item> BACKPACKS = new EnumMap<>(BackpackTier.class);
 
@@ -184,6 +188,7 @@ public class GenesisHearts implements ModInitializer {
 
 		registerLoot();
 		registerCampfireMenu();
+		registerEnchanter();
 		Backpacks.init();
 		BackpackNetwork.register();
 		com.genesishearts.agelock.ToolAges.init();
@@ -211,6 +216,27 @@ public class GenesisHearts implements ModInitializer {
 				player.openMenu(new SimpleMenuProvider(
 					(id, inventory, p) -> new CampfireMenu(id, inventory, container, container.data),
 					Component.translatable("container.genesis_hearts.campfire")));
+			}
+			return InteractionResult.SUCCESS;
+		});
+	}
+
+	/** Using an enchanting table opens the Codex screen instead of vanilla's random enchanting. */
+	private static void registerEnchanter() {
+		com.genesishearts.enchanting.Codex.init();
+		com.genesishearts.enchanting.EnchanterNetwork.register();
+		com.genesishearts.enchanting.EnchantLoot.init();
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (player.isSpectator() || !level.getBlockState(hit.getBlockPos()).is(net.minecraft.world.level.block.Blocks.ENCHANTING_TABLE)
+				|| player.isSecondaryUseActive() && !player.getItemInHand(hand).isEmpty()) {
+				return InteractionResult.PASS; // sneaking with an item: place blocks against it as usual
+			}
+			if (!level.isClientSide()) {
+				net.minecraft.core.BlockPos pos = hit.getBlockPos();
+				player.openMenu(new SimpleMenuProvider(
+					(id, inventory, p) -> new com.genesishearts.enchanting.EnchanterMenu(id, inventory,
+						net.minecraft.world.inventory.ContainerLevelAccess.create(level, pos)),
+					Component.translatable("container.genesis_hearts.enchanter")));
 			}
 			return InteractionResult.SUCCESS;
 		});
