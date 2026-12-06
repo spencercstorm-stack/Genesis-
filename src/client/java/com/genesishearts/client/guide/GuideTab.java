@@ -28,7 +28,7 @@ public record GuideTab(
 	Component lockedText,
 	List<Element> content
 ) {
-	public sealed interface Element permits Heading, Text, Recipe, Status, ToolProgress {}
+	public sealed interface Element permits Heading, Text, Recipe, Status, ToolProgress, Codex {}
 
 	public record Heading(Component text) implements Element {}
 
@@ -46,6 +46,9 @@ public record GuideTab(
 
 	/** Live progress toward each Tools age. */
 	public record ToolProgress() implements Element {}
+
+	/** The player's Arcane Codex: points, and every enchantment learned with its level. */
+	public record Codex() implements Element {}
 
 	public static GuideTab parse(Identifier id, JsonObject json) {
 		int order = json.has("order") ? json.get("order").getAsInt() : 1000;
@@ -69,6 +72,7 @@ public record GuideTab(
 			case "text" -> new Text(Component.translatable(string(json, "text")));
 			case "status" -> new Status();
 			case "tool_progress" -> new ToolProgress();
+			case "codex" -> new Codex();
 			case "recipe" -> recipe(json);
 			default -> throw new JsonParseException("Unknown content type '" + type + "'");
 		};

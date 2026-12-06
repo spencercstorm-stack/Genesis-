@@ -1,0 +1,18 @@
+{
+  "order": 90,
+  "title": "guide.genesis_hearts.tab.codex",
+  "icon": "minecraft:enchanted_book",
+  "content": [
+    {
+      "type": "heading",
+      "text": "guide.genesis_hearts.codex.heading"
+    },
+    {
+      "type": "text",
+      "text": "guide.genesis_hearts.codex.intro"
+    },
+    {
+      "type": "codex"
+    }
+  ]
+}

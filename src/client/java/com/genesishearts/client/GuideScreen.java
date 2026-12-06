@@ -75,7 +75,7 @@ public class GuideScreen extends Screen {
 	/** Laid-out content for the selected tab, positioned relative to the top of the content area. */
 	private final List<Placed> placed = new ArrayList<>();
 
-	private sealed interface Placed permits Line, Slot, Arrow, ToolCard, ToolDone, HeartStatus {}
+	private sealed interface Placed permits Line, Slot, Arrow, ToolCard, ToolDone, HeartStatus, CodexSummary, CodexRow {}
 
 	/** The graphical heart status (stat boxes and a row per group of hearts). */
 	private record HeartStatus(int y) implements Placed {}
@@ -91,6 +91,19 @@ public class GuideScreen extends Screen {
 	private record Slot(ItemStack stack, int x, int y, boolean result) implements Placed {}
 
 	private record Arrow(int x, int y) implements Placed {}
+
+	/** Arcane Points and how much of the Codex is learned, with a bar. */
+	private record CodexSummary(int y, int points, int known, int total) implements Placed {}
+
+	/** One learned enchantment: name, pips for how far it's learned, and the level. */
+	private record CodexRow(Component name, int learned, int max, int y, boolean shaded) implements Placed {}
+
+	private static final Identifier POINT_SPRITE = GenesisHearts.id("enchanter/point");
+	private static final int COLOR_PURPLE = 0xFF7A3FA0, PIP_ON = 0xFF9B59D0, PIP_OFF = 0xFFAAA59B;
+	private static final int CODEX_SUMMARY_HEIGHT = 26, CODEX_ROW = 11;
+	private static final List<String> SECTION_ORDER = List.of("weapon", "tool", "armor", "bow", "crossbow", "trident", "mace",
+		"fishing", "other", "general");
+	private static final String[] ROMAN = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
 
 	public GuideScreen(boolean returnToInventory) {
 		super(Component.translatable("guide.genesis_hearts.title"));
@@ -228,6 +241,7 @@ public class GuideScreen extends Screen {
 					y += HeartStatusRenderer.HEIGHT + 4;
 				}
 				case GuideTab.ToolProgress ignored -> y = placeToolProgress(y);
+				case GuideTab.Codex ignored -> y = placeCodex(y);
 				case GuideTab.Recipe recipe -> {
 					int width = Math.max(recipe.columns() * SLOT + 22 + SLOT, this.font.width(styled(recipe.label())));
 					int height = 11 + recipe.rows() * SLOT;
@@ -299,6 +313,69 @@ public class GuideScreen extends Screen {
 			}
 		}
 		return y + 2;
+	}
+
+	/** Points and progress, then every learned enchantment grouped like the enchanting table, then what's left to find. */
+	private int placeCodex(int y) {
+		LocalPlayer player = this.minecraft.player;
+		if (player == null || this.minecraft.level == null) {
+			return y;
+		}
+		java.util.Map<String, Integer> learned = com.genesishearts.enchanting.Codex.learned(player);
+		List<net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>> all = new ArrayList<>();
+		this.minecraft.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).listElements()
+			.filter(e -> !com.genesishearts.enchanting.Codex.isCurse(e))
+			.forEach(all::add);
+		all.sort(java.util.Comparator.<net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>>comparingInt(
+				e -> SECTION_ORDER.indexOf(com.genesishearts.enchanting.Codex.section(e)))
+			.thenComparing(e -> e.value().description().getString()));
+		int known = 0;
+		for (var e : all) {
+			if (learned.getOrDefault(com.genesishearts.enchanting.Codex.id(e), 0) > 0) {
+				known++;
+			}
+		}
+		this.placed.add(new CodexSummary(y, com.genesishearts.enchanting.Codex.points(player), known, all.size()));
+		y += CODEX_SUMMARY_HEIGHT + 4;
+		if (known == 0) {
+			return addText(Component.translatable("guide.genesis_hearts.codex.none"), y, COLOR_LOCKED) + 4;
+		}
+		String last = null;
+		int index = 0;
+		for (var e : all) {
+			int level = learned.getOrDefault(com.genesishearts.enchanting.Codex.id(e), 0);
+			if (level <= 0) {
+				continue;
+			}
+			String section = com.genesishearts.enchanting.Codex.section(e);
+			if (!section.equals(last)) {
+				if (last != null) {
+					y += 3;
+				}
+				Component head = Component.translatable("enchanter.genesis_hearts.section." + section).withStyle(ChatFormatting.BOLD);
+				this.placed.add(new Line(forceFont(styled(head).getVisualOrderText()), 0, y, COLOR_LOCKED));
+				y += 10;
+				last = section;
+			}
+			this.placed.add(new CodexRow(e.value().description(), level, e.value().getMaxLevel(), y, index++ % 2 == 0));
+			y += CODEX_ROW;
+		}
+		y += 5;
+		int basicsKnown = 0;
+		for (String id : com.genesishearts.enchanting.Codex.BASICS) {
+			if (learned.getOrDefault(id, 0) > 0) {
+				basicsKnown++;
+			}
+		}
+		int basics = com.genesishearts.enchanting.Codex.BASICS.size();
+		y = addText(basicsKnown >= basics
+			? Component.translatable("guide.genesis_hearts.codex.research_done")
+			: Component.translatable("guide.genesis_hearts.codex.research", basicsKnown, basics,
+				com.genesishearts.enchanting.Codex.researchCost(player)), y, COLOR_TEXT);
+		if (known < all.size()) {
+			y = addText(Component.translatable("guide.genesis_hearts.codex.left", all.size() - known), y, COLOR_LOCKED);
+		}
+		return y + 4;
 	}
 
 	// ---- input ----------------------------------------------------------------------------------
@@ -434,6 +511,48 @@ public class GuideScreen extends Screen {
 		}
 	}
 
+	/** A sunken box: Arcane Points on the left, "N of M learned" on the right, and a bar under them. */
+	private void drawCodexSummary(GuiGraphicsExtractor g, CodexSummary s, int x, int y) {
+		int w = this.contentWidth - 2;
+		g.fill(x, y, x + w, y + CODEX_SUMMARY_HEIGHT, 0xFF8B8B8B);
+		g.fill(x + 1, y + 1, x + w, y + CODEX_SUMMARY_HEIGHT, 0xFFFFFFFF);
+		g.fill(x + 1, y + 1, x + w - 1, y + CODEX_SUMMARY_HEIGHT - 1, 0xFFE8E2D6);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, POINT_SPRITE, x + 5, y + 5, 7, 7);
+		Component pts = styled(Component.translatable("enchanter.genesis_hearts.points", s.points()).withStyle(ChatFormatting.BOLD));
+		g.text(this.font, pts, x + 15, y + 5, COLOR_PURPLE, false);
+		Component learned = styled(Component.translatable("guide.genesis_hearts.codex.learned", s.known(), s.total()));
+		g.text(this.font, learned, x + w - 5 - this.font.width(learned), y + 5, COLOR_TEXT, false);
+		int bx = x + 5, bw = w - 10, by = y + 17;
+		g.fill(bx, by, bx + bw, by + 5, 0xFF373737);
+		g.fill(bx + 1, by + 1, bx + bw - 1, by + 4, 0xFF787878);
+		if (s.total() > 0) {
+			g.fill(bx + 1, by + 1, bx + 1 + Math.round((bw - 2) * s.known() / (float) s.total()), by + 4, PIP_ON);
+		}
+	}
+
+	/** Name on the left; pips (purple = learned) and the level (or MAX) on the right. */
+	private void drawCodexRow(GuiGraphicsExtractor g, CodexRow row, int x, int y, int mouseX, int mouseY) {
+		boolean maxed = row.learned() >= row.max();
+		// stripes (and a highlight under the mouse) so the eye can follow a row across to its level
+		boolean hover = mouseX >= x && mouseX < x + this.contentWidth && mouseY >= y - 1 && mouseY < y + CODEX_ROW - 1
+			&& mouseY >= this.contentY && mouseY < this.contentY + this.contentHeightVisible;
+		if (hover || row.shaded()) {
+			g.fill(x, y - 1, x + this.contentWidth - 1, y + CODEX_ROW - 1, hover ? 0xFFECE2F6 : 0xFFCCC5B5);
+		}
+		g.text(this.font, styled(row.name()), x + 6, y + 1, COLOR_TEXT, false);
+		int right = x + this.contentWidth - 4;
+		Component level = styled(maxed
+			? Component.translatable("enchanter.genesis_hearts.max").withStyle(ChatFormatting.BOLD)
+			: Component.literal(row.learned() < ROMAN.length ? ROMAN[row.learned()] : String.valueOf(row.learned())).withStyle(ChatFormatting.BOLD));
+		g.text(this.font, level, right - this.font.width(level), y + 1, maxed ? COLOR_CHECK : COLOR_PURPLE, false);
+		int pips = Math.min(row.max(), 10);
+		int px = right - 30 - pips * 5;
+		for (int i = 0; i < pips; i++) {
+			g.fill(px + i * 5, y + 2, px + i * 5 + 4, y + 7, 0xFF3C3C3C);
+			g.fill(px + i * 5 + 1, y + 3, px + i * 5 + 3, y + 6, i < row.learned() ? PIP_ON : PIP_OFF);
+		}
+	}
+
 	private void drawContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int x0 = this.contentX, y0 = this.contentY - this.contentScroll;
 		int clipBottom = this.contentY + this.contentHeightVisible;
@@ -454,6 +573,8 @@ public class GuideScreen extends Screen {
 						HeartStatusRenderer.draw(graphics, this.font, this::styled, this.minecraft.player, x0 + 2, y0 + status.y(), this.contentWidth - 4);
 					}
 				}
+				case CodexSummary s -> drawCodexSummary(graphics, s, x0, y0 + s.y());
+				case CodexRow row -> drawCodexRow(graphics, row, x0, y0 + row.y(), mouseX, mouseY);
 				case ToolDone done -> ToolProgressRenderer.drawDone(graphics, this.font, this::styled, done.age(),
 					x0 + done.x(), y0 + done.y(), this.contentWidth);
 				case Slot slot -> {

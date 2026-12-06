@@ -59,7 +59,7 @@ public final class Codex {
 	public static final int DUPLICATE_BOOK_POINTS = 35;
 
 	/** Library tiers: bookshelves needed for levels I..V. */
-	public static final int[] SHELF_TIERS = {0, 8, 16, 30, 40};
+	public static final int[] SHELF_TIERS = {0, 15, 30, 50, 70};
 	/** Shelves count within this many blocks of the table (horizontally), from 1 below to 4 above. */
 	public static final int LIBRARY_RADIUS = 7, LIBRARY_BELOW = 1, LIBRARY_ABOVE = 4;
 
