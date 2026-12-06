@@ -27,6 +27,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -292,6 +294,11 @@ public class EnchanterMenu extends AbstractContainerMenu {
 		}
 		EnchantmentHelper.setEnchantments(stack, result.toImmutable());
 		this.table.setChanged();
+		// Same stat and advancement trigger as the vanilla table: Genesis unlocks the Arcane age (and the Nether) from it.
+		if (!picked.isEmpty()) {
+			player.awardStat(Stats.ENCHANT_ITEM);
+			CriteriaTriggers.ENCHANTED_ITEM.trigger(player, stack, picked.size());
+		}
 		player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
 	}
 
